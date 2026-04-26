@@ -1,0 +1,15 @@
+version: "5.1.1"
+services:
+  product-app:
+    build: .
+    ports:
+      - "8080:8080"
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: roshin
+      POSTGRES_PASSWORD: supersecret
+      POSTGRES_DB: kooramattom
+    ports:
+      - "5432:5432"
+
