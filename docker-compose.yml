@@ -4,6 +4,8 @@ services:
     build: .
     ports:
       - "8080:8080"
+    networks:
+      - rosh-network
   postgres:
     image: postgres:latest
     environment:
@@ -12,4 +14,9 @@ services:
       POSTGRES_DB: kooramattom
     ports:
       - "5432:5432"
+    networks:
+      - rosh-network
+networks:
+  rosh-network:
+    driver: bridge
 

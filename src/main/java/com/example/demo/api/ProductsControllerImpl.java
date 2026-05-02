@@ -25,6 +25,12 @@ public class ProductsControllerImpl
         return productService.getProducts();
     }
 
+    @GetMapping("/specific-products")
+    public List<ProductInfo> getSpecificProducts(@RequestBody final List<Long> productIds)
+    {
+        return productService.getSpecificProducts(productIds);
+    }
+
     @PostMapping("/products")
     public ProductInfo createProduct(@RequestBody final ProductInfo productInfo)
     {

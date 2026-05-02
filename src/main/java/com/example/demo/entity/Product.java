@@ -23,4 +23,7 @@ public class Product
 
     @Column(name = "description")
     private String description;
+
+    @Column(name = "price")
+    private Double price;
 }

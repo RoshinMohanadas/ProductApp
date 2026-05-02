@@ -3,13 +3,13 @@ package com.example.demo.service;
 import com.example.demo.api.ProductInfo;
 import com.example.demo.entity.Product;
 import com.example.demo.persistence.ProductRepository;
+import com.example.demo.util.Mapper;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -31,6 +31,7 @@ public class ProductService
         Product product = Product.builder()
                 .name(productInfo.getName())
                 .description(productInfo.getDescription())
+                .price(productInfo.getPrice())
                 .build();
         productRepository.saveAndFlush(product);
         productInfo.setId(product.getId());
@@ -44,11 +45,21 @@ public class ProductService
 
         if(!CollectionUtils.isEmpty(products))
         {
-            return products.stream().map(p -> ProductInfo.builder()
-                    .id(p.getId())
-                    .name(p.getName())
-                    .description(p.getDescription())
-                    .build()).toList();
+            return products.stream().map(Mapper::convertProduct).toList();
+        }
+        else
+        {
+            return new ArrayList<ProductInfo>();
+        }
+    }
+
+    public List<ProductInfo> getSpecificProducts(final List<Long> productIds)
+    {
+        List<Product> products = productRepository.findAllById(productIds);
+
+        if(!CollectionUtils.isEmpty(products))
+        {
+            return products.stream().map(Mapper::convertProduct).toList();
         }
         else
         {

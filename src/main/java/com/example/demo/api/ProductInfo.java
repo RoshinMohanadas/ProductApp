@@ -16,4 +16,6 @@ public class ProductInfo implements Serializable
     private String name;
 
     private String description;
+
+    private Double price;
 }
