@@ -19,4 +19,11 @@ public class Mapper
                 .price(product.getPrice())
                 .build();
     }
+
+    public static void copyDtoToEntity(ProductInfo source, Product destination)
+    {
+        destination.setName(source.getName());
+        destination.setDescription(source.getDescription());
+        destination.setPrice(source.getPrice());
+    }
 }
